@@ -1,0 +1,54 @@
+import { Routes, Route } from "react-router-dom"
+import Register from "./pages/Register.jsx"
+import Login from "./pages/Login.jsx"
+import Home from "./pages/Home.jsx"
+import MovieDisplay from "./pages/MovieDisplay.jsx"
+import MovieListing from "./pages/MovieListing.jsx"
+import TvHome from "./pages/TvHome.jsx"
+import TvListing from "./pages/TvListing.jsx"
+import TvGenreHub from "./pages/TvGenreHub.jsx"
+import TvDisplay from "./pages/TvDisplay.jsx"
+import GenreHub from "./pages/GenreHub.jsx"
+import Person from "./pages/Person.jsx"
+import Favourites from "./pages/Favourites.jsx"
+import Profile from "./pages/Profile.jsx"
+import Search from "./pages/Search.jsx"
+import ProtectedRoute from "./components/ProtectedRoute.jsx"
+
+
+function App() {
+  return (
+    <>
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />}></Route>
+        <Route path="/home" element={<Home />}></Route>
+        <Route path="/search" element={<Search />} />
+        <Route path="/movies" element={<MovieListing />} />
+        <Route path="/movies/genre/:genreId" element={<MovieListing />} />
+        <Route path="/movies/:listKey" element={<MovieListing />} />
+        <Route path="/tv" element={<TvHome />} />
+        <Route path="/tv/browse/:listKey" element={<TvListing />} />
+        <Route path="/tv/genre/:genreId" element={<TvListing />} />
+        <Route path="/tv/genres" element={<TvGenreHub />} />
+        <Route path="/tv/:id" element={<TvDisplay />} />
+        <Route path="/genres" element={<GenreHub />} />
+        <Route path="/favourites" element={
+          <ProtectedRoute>
+            <Favourites />
+          </ProtectedRoute>
+        }></Route>
+        <Route path="/profile" element={
+          <ProtectedRoute>
+            <Profile />
+          </ProtectedRoute>
+        }></Route>
+        <Route path="/movie/:id" element={<MovieDisplay />} />
+        <Route path="/person/:id" element={<Person />} />
+      </Routes>
+    </>
+  )
+}
+
+export default App

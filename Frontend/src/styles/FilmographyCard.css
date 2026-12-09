@@ -1,0 +1,161 @@
+/* Person filmography credit card */
+
+.Filmography-Card {
+    min-width: 0;
+}
+
+.Filmography-Media {
+    display: block;
+    overflow: hidden;
+
+    aspect-ratio: 2 / 3;
+
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+
+    box-shadow: var(--shadow-sm);
+
+    transition:
+        transform var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.Filmography-Card:hover .Filmography-Media,
+.Filmography-Card:focus-within .Filmography-Media {
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+}
+
+.Filmography-Poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transition: transform 500ms var(--ease-out);
+}
+
+.Filmography-Card:hover .Filmography-Poster {
+    transform: scale(1.04);
+}
+
+.Filmography-Fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 1rem;
+
+    background:
+        radial-gradient(circle at 30% 15%, var(--accent-soft), transparent 45%),
+        linear-gradient(150deg, var(--surface-3), var(--surface-1));
+
+    color: var(--text-secondary);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.Filmography-Info {
+    min-width: 0;
+    padding: 0.55rem 0.15rem 0;
+}
+
+.Filmography-Info h3 {
+    font-size: 0.84rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.Filmography-Info h3 a:hover {
+    color: var(--accent-strong);
+}
+
+.Filmography-Info h3 a:focus-visible {
+    border-radius: 2px;
+    outline: var(--focus-ring);
+    outline-offset: 3px;
+}
+
+.Filmography-Meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+
+    margin-top: 0.25rem;
+
+    color: var(--text-muted);
+    font-size: 0.69rem;
+    line-height: 1.4;
+}
+
+.Filmography-Meta .Dot {
+    color: var(--text-dim);
+}
+
+.Filmography-Type {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 0.06rem 0.32rem;
+
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+
+    color: var(--text-muted);
+    font-size: 0.57rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.Filmography-Type--tv {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent-strong);
+}
+
+.Filmography-Rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.22rem;
+    color: var(--rating);
+    font-weight: 700;
+}
+
+.Filmography-Rating svg {
+    width: 9px;
+    height: 9px;
+}
+
+.Filmography-Role {
+    margin-top: 0.2rem;
+
+    overflow: hidden;
+
+    color: var(--text-dim);
+    font-size: 0.67rem;
+    line-height: 1.4;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .Filmography-Card:hover .Filmography-Media,
+    .Filmography-Card:hover .Filmography-Poster {
+        transform: none;
+    }
+}
